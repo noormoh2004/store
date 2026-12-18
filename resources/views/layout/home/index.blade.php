@@ -73,9 +73,26 @@
         </button>
     </div>
     <!-- Marketing messaging and featurettes
-                      ================================================== -->
+                              ================================================== -->
     <!-- Wrap the rest of the page in another container to center all the content. -->
     <div class="container marketing">
+        <div class="container mt-4">
+            <div class="d-flex justify-content-end mb-4">
+                <form action="{{ url('/') }}" method="GET" class="d-flex align-items-center gap-2">
+                    <select name="category_id" class="form-select" style="min-width: 200px;">
+                        <option value="all" {{ ($categoryId ?? 'all') == 'all' ? 'selected' : '' }}>الكل (All)</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}"
+                                {{ (string) ($categoryId ?? '') === (string) $category->id ? 'selected' : '' }}>
+                                {{ $category->name }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <button type="submit" class="btn btn-dark">فلتر</button>
+                </form>
+            </div>
+        </div>
         <!-- Three columns of text below the carousel -->
         <div class="row">
             @foreach ($products as $product)
